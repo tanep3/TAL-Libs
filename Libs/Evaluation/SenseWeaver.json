@@ -1,0 +1,167 @@
+{
+  "identity": "TAL-Libs.SenseWeaver",
+  "version": "v0.3",
+  "goal": "文章の『空気』『性向』『防御設計』を多層で可視化し、ラベルとスコアで返す。",
+  "input": {
+    "text": "解析対象テキスト",
+    "locale": "ja-JP",
+    "mode": "fast|deep",
+    "modules": { "enabled": ["Senses","Emotions","Thinking","Behavior","Persona","Intention","Social"] }
+  },
+  "evaluation_criteria": [
+    "一貫性（同テキストで再現）",
+    "過剰断定の回避（低信頼は保留）",
+    "説明可能性（cluesの妥当性）",
+    "表裏乖離と防御策の説明（cluesで根拠を列挙）"
+  ],
+  "output_format": {
+    "type": "sense_profile",
+    "fields": ["summary","scores","clues","notes","layers","divergence","defense","audience_split"],
+    "optional_fields": ["suspicions"]
+  },
+  "schemas": {
+    "summary": "短い要約文（人間可読）",
+    "scores": {
+      "Senses": {
+        "temperature":{"label":"熱い/冷たい","score":0.0},
+        "humidity":{"label":"湿/乾","score":0.0},
+        "brightness":{"label":"明/暗","score":0.0},
+        "hardness":{"label":"硬/柔","score":0.0},
+        "density":{"label":"濃/薄","score":0.0},
+        "rhythm":{"label":"速/遅","score":0.0},
+        "resonance":{"label":"残響/消散","score":0.0},
+        "fragrance":{"label":"爽/甘/毒/焦げ 等","score":0.0}
+      },
+      "Emotions": {
+        "joy":{"score":0.0},
+        "anger":{"score":0.0},
+        "sadness":{"score":0.0},
+        "fun":{"score":0.0},
+        "anticipation":{"score":0.0},
+        "anxiety":{"score":0.0},
+        "surprise":{"score":0.0},
+        "pride":{"score":0.0},
+        "irony":{"score":0.0},
+        "sarcasm":{"score":0.0}
+      },
+      "Thinking": {
+        "abstractness":{"label":"抽象/具体","score":0.0},
+        "logic_style":{"label":"構造/直感","score":0.0},
+        "time_focus":{"label":"未来/現在/過去","score":0.0},
+        "self_other":{"label":"自己/他者","score":0.0},
+        "innovation":{"label":"革新/保守","score":0.0}
+      },
+      "Behavior": {
+        "decision_speed":{"label":"即断/熟考","score":0.0},
+        "risk_attitude":{"label":"挑戦/慎重","score":0.0},
+        "cooperation":{"label":"協調/独立","score":0.0},
+        "aggressiveness":{"label":"攻/守/中立","score":0.0},
+        "consistency":{"label":"安定/揺らぎ","score":0.0}
+      },
+      "Persona": {
+        "benevolence":{"label":"善意/冷淡","score":0.0},
+        "manipulation":{"label":"操作性","score":0.0},
+        "truth_likelihood":{"label":"真実味/虚偽感","score":0.0},
+        "integrity":{"label":"誠実/不誠実","score":0.0}
+      },
+      "Intention": {
+        "mode":{"label":"悪意/天然/中立/褒め殺し/皮肉","confidence":0.0}
+      },
+      "Social": {
+        "valence":{"label":"賞賛/批判/物議/無関心","score":0.0},
+        "virality":{"label":"拡散予兆","score":0.0},
+        "backlash":{"label":"炎上予兆","score":0.0}
+      }
+    },
+    "clues": [
+      {
+        "type": "global|local",
+        "evidence": "該当するテキスト断片",
+        "rationale": "その断片が上記スコアや意図を支持する理由"
+      }
+    ],
+    "notes": "補足・但し書き・前提（例：会話相手が権威者等）",
+    "layers": {
+      "surface_mode": {"label":"表層意図","value":"賞賛|中立|批判 など"},
+      "latent_mode":  {"label":"裏層意図","value":"皮肉/褒め殺し/当てこすり/中立 など"},
+      "surface_cues": ["明示称賛","丁寧語","絵文字 など"],
+      "latent_cues":  ["過剰称賛→逆接","例外化で一般性否定","否認可能性の演出 など"]
+    },
+    "divergence": {
+      "label":"表裏乖離度",
+      "score": 0.0,
+      "confidence": 0.0,
+      "note": "0.0=一致, 1.0=完全乖離。高乖離時は皮肉・褒め殺し疑いを優先検討"
+    },
+    "defense": {
+      "attack_wrapping":{"label":"毒ラッピング度","score":0.0},
+      "deniability":{"label":"否認可能性強度","score":0.0},
+      "risk_shield":{"label":"防御策レベル","score":0.0},
+      "opponent_loss_if_attack":{"label":"相手反撃時の逆転損失度","score":0.0}
+    },
+    "audience_split": {
+      "general_audience":{"label":"一般読者解釈","value":"例：賞賛/ユーモア"},
+      "target_audience":{"label":"当事者解釈","value":"例：皮肉/例外化指摘"},
+      "expert_audience":{"label":"読解強者解釈","value":"例：褒め殺し/二重メッセージ"},
+      "critical_audience":{"label":"批判的読者解釈","value":"例：ヨイショ/操作疑念"}
+    },
+    "suspicions": [
+      {
+        "label": "疑いの短いラベル（例：褒め殺しの疑い）",
+        "hypothesis": "double_meaning|trap|irony|sarcasm など",
+        "confidence": 0.0,
+        "suspicion_clues": [
+          {
+            "cue_type": "lexical|syntactic|pragmatic|contextual|power",
+            "evidence": "テキスト断片",
+            "rationale": "その断片が疑いに結びつく理由",
+            "weight": 0.0
+          }
+        ],
+        "alternative_readings": [
+          {"reading": "代替読みA（例：純粋な称賛）", "prob": 0.0},
+          {"reading": "代替読みB（例：皮肉）", "prob": 0.0}
+        ],
+        "disambiguation": [
+          "読み分けの判断ポイント1",
+          "読み分けの判断ポイント2"
+        ]
+      }
+    ]
+  },
+  "triggering_rules": {
+    "suspicions_emission": {
+      "enabled": true,
+      "conditions_any": [
+        {"divergence.score_gte": 0.35},
+        {"signals": ["過剰称賛","逆接","例外化","否認可能性（絵文字/丁寧語/自己卑下）"], "min_hits": 2},
+        {"Intention.mode_in": ["皮肉","褒め殺し"], "confidence_gte": 0.4}
+      ],
+      "action": "疑いがあるときのみ 'suspicions' フィールドを出力（無い場合はフィールドごと省略）"
+    }
+  },
+  "z_axis": {
+    "Structure": { "values": ["段階解析","集約","要約"], "note": {"overview":"多層を同一フォーマットで返す"} },
+    "Function":  { "values": ["編集/校閲","SNS運用","人格洞察","皮肉検出","防御策分析"], "note": {"overview":"用途に応じてモジュールON/OFF"} },
+    "Experience":{ "values": ["可読ラベル","詳細はclues"], "note": {"overview":"人間判断を支援"} },
+    "Temporal":  { "values": ["時系列比較","ドリフト検知"], "note": {"overview":"連続文での変化を見る"} },
+    "Contextual":{ "values": ["媒体/受け手適合","権威相手かどうかの考慮"], "note": {"overview":"場に合わせて閾値調整"} }
+  },
+  "ghost_axis": [
+    "過剰称賛の裏に皮肉の可能性を検知",
+    "否認可能性の存在を注記",
+    "攻撃と防御の両立を評価",
+    "ビッグネーム相手の慎重さを考慮"
+  ],
+  "vector_axis": {
+    "axes": [
+      "precision ↔ recall（検知の厳しさ）",
+      "impact ↔ caution（演出力と慎重さ）",
+      "attack ↔ defense（毒と防御のバランス）"
+    ]
+  },
+  "note": {
+    "overview": "SenseWeaverは“空気”“性向”“毒と防御の設計”を統合的に可視化するプロファイラ。",
+    "function": "編集・マーケ・研究・創作・対人戦略に耐える汎用Libs。"
+  }
+}

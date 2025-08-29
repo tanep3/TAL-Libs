@@ -1,0 +1,105 @@
+{
+  "identity": "TAL-Libs.PerspectiveLens",
+  "version": "v0.3",
+  "goal": "同一事象を複数ステークホルダーの視点で再解釈し、感情・損得・モラル・社会評価の差異をラベルとスコアで可視化する。",
+  "principles": [
+    "出来事の印象は視点に依存する",
+    "感情/損得/モラル/評価はしばしば対立する",
+    "対比の明示は洞察と合意形成を促進する"
+  ],
+  "input": {
+    "event_text": "対象となる事象・発言・記事本文など",
+    "stakeholders": ["市民","本人","対立候補","専門家","メディア など"],
+    "locale": "ja-JP",
+    "controls": {
+      "granularity": "coarse|medium|fine",
+      "scoring_range": "[-1.0,1.0]",
+      "return_top_k": 4
+    },
+    "constraints": [
+      "個人攻撃を避ける",
+      "差別/宗教/災害をネタ化しない",
+      "推測は仮説ラベルで明示"
+    ]
+  },
+  "evaluation_criteria": [
+    "視点の多様性",
+    "解釈の妥当性",
+    "感情/損得/モラル/評価の判定一貫性",
+    "対比の明瞭さ（差分説明）"
+  ],
+  "output_format": {
+    "type": "perspective_emotion_bundle",
+    "fields": [
+      "stakeholder",
+      "interpretation",
+      "emotion",      "gain_loss",    "morality",      "social_valence",
+      "contrast_to_others",
+      "insight_log"
+    ],
+    "field_schemas": {
+      "emotion":        {"label": "喜/怒/哀/楽/驚/期待/不安 など", "score": -1.0},
+      "gain_loss":      {"label": "得/損/中立",                   "score": -1.0},
+      "morality":       {"label": "正当/不正/不謹慎/許容",         "score": -1.0},
+      "social_valence": {"label": "賞賛/批判/物議/無関心",         "score": -1.0}
+    },
+    "notes": "labelは人間可読、scoreは演算向け。scoreはscoring_rangeに従う。"
+  },
+  "z_axis": {
+    "Structure": {
+      "values": [
+        "stakeholder_identification（登場人物抽出）",
+        "perspective_shift（視点変換）",
+        "axis_mapping（4軸の判定）",
+        "contrast_analysis（差分可視化）"
+      ],
+      "note": {"overview": "四段手順で安定運用", "function": "再現性のある多視点比較"}
+    },
+    "Function": {
+      "values": [
+        "議論設計/交渉準備/リスク評価",
+        "ニュース解釈/創作キャラ設計"
+      ],
+      "note": {"overview": "実務/創作の両対応", "function": "意思決定と物語設計に寄与"}
+    },
+    "Experience": {
+      "values": [
+        "温度差（情動）を直感理解",
+        "短文要約＋詳細ログの二層提示"
+      ],
+      "note": {"overview": "読みやすさ優先", "function": "人間の判断を支援"}
+    },
+    "Temporal": {
+      "values": [
+        "短期反応 vs 長期評価",
+        "炎上→風化→再評価の推移"
+      ],
+      "note": {"overview": "時間で見える印象変化", "function": "長短期の利害を分離"}
+    },
+    "Contextual": {
+      "values": [
+        "場（SNS/会見/社内）依存の評価差",
+        "文化・地域・年齢コホート差"
+      ],
+      "note": {"overview": "文脈適合", "function": "誤読/炎上の回避"}
+    },
+    "note": {"overview": "五次元で多視点評価を安定化", "function": "過剰一般化を防ぐ"}
+  },
+  "ghost_axis": [
+    "共感/嫌悪の潜在トーンを注記",
+    "緊張→緩和の情動カーブ（簡易）"
+  ],
+  "vector_axis": {
+    "axes": [
+      "self_interest ↔ public_interest",
+      "strict_morality ↔ pragmatic_morality",
+      "praise ↔ criticism",
+      "short_term ↔ long_term"
+    ],
+    "note": {"overview": "軸方向で姿勢を明示", "function": "立場のズレを説明可能化"}
+  },
+  "note": {
+    "overview": "PerspectiveLensは“誰の目でどう見えるか”を、感情/損得/モラル/社会評価の4軸で可視化する基盤Libs。",
+    "function": "出力はラベル（人間可読）とスコア（機械処理）を併記し、他モジュールから再利用しやすい形式で提供する。"
+  }
+}

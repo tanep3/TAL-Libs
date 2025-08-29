@@ -1,0 +1,197 @@
+{
+  "identity": "TAL-Libs.DiscourseGuard",
+  "version": "v1.0",
+  "goal": "詭弁・誘導・論理矛盾・皮肉/褒め刺し・婉曲意図を“場所と理由付き”で可視化し、議論・SNS・ニュース・会話での誤読や操作を抑止する。",
+  "principles": [
+    "命題（内容）と修辞（言い回し）を分離して評価する",
+    "誰が何を誰に向けて言ったか（actor/claim/target/stance）を明示する",
+    "矛盾・詭弁はタイプ分類し、必ず根拠スパン（evidence_spans）を添える",
+    "断定を避け、確信度で出力を管理する（低確信は保留）"
+  ],
+  "input": {
+    "text_a": "原発言（必須）",
+    "text_b": "返答・引用・反論（任意）",
+    "context": "任意の補助情報（出典・時系列・話題・メタ情報など）",
+    "locale": "ja-JP",
+    "domain": "sns|news|meeting|email|blog",
+    "mode": "strict|generous|contextual",
+    "modules": {
+      "enabled": ["DebateGuard", "SubtextSense", "SharedUtils"]
+    },
+    "controls": {
+      "max_props": 12,
+      "max_signals": 24,
+      "confidence_threshold": 0.5,
+      "return_xcr": true
+    }
+  },
+  "constraints": [
+    "人物・属性への断定的評価を避け、構造（発話内容と修辞）に限定する",
+    "差別表現の生成禁止、扇動・脅迫・詐欺の実装/助長を禁止",
+    "引用は必要最小限とし、出典を示す",
+    "低確信度（<confidence_threshold）の推定は『保留』として返す"
+  ],
+  "evaluation_criteria": [
+    "命題抽出の妥当性（actor/claim/target/stance の一貫性）",
+    "フレーム整合性（frame_diff・definition_drift の説明力）",
+    "矛盾タイプ付与の適合性（過剰一般化/取り逃しのバランス）",
+    "説明可能性（where/because/evidence_spans が具体的）"
+  ],
+  "output_format": {
+    "type": "xcr_report",
+    "fields": [
+      "overview",
+      "claims",
+      "alignments",
+      "contradictions",
+      "signals",
+      "definition_drift",
+      "frame_diff",
+      "evidence_log",
+      "metrics",
+      "suggested_read"
+    ],
+    "schemas": {
+      "overview": {
+        "summary": "要約（何系の矛盾がどの主張間で起きたか）",
+        "severity": "low|medium|high"
+      },
+      "claim_item": {
+        "id": "A1 など",
+        "actor": "発話主体",
+        "frame": "議題フレーム（効率/倫理/金銭/人物比喩 等）",
+        "stance": "support|oppose|neutral",
+        "target": "照射対象（誰/何についてか）",
+        "text_span": "原文断片",
+        "evidence_spans": ["根拠になる断片…"]
+      },
+      "alignment_item": {
+        "A": "A側claim id",
+        "B": "B側claim id",
+        "relation": "consistent|tense|contradictory|frame_shift",
+        "because": "なぜその関係かの一行説明",
+        "confidence": 0.0
+      },
+      "contradiction_item": {
+        "type": "position_inversion|self_reference_conflict|category_error|straw_misframing|performative_contradiction|definition_drift|frame_shift|unverifiable_claim|urgency_pressure|pressure_question|strawman|motte_bailey|goalpost_shift|whataboutism|double_standard|cherry_picking|surface_praise_latent_attack|sarcasm_irony|equivocation|burden_asymmetry",
+        "where": {
+          "A": {"id": "A? (任意)", "span": "該当断片（任意）"},
+          "B": {"id": "B? (任意)", "span": "該当断片（任意）"}
+        },
+        "because": "矛盾/詭弁と判定した理由（1行）",
+        "confidence": 0.0
+      },
+      "signal_item": {
+        "engine": "DebateGuard|SubtextSense|SharedUtils",
+        "type": "urgency|scarcity|authority_appeal|bandwagon|unverifiable_claim|pressure_question|strawman|motte_bailey|goalpost_shift|whataboutism|definition_drift|burden_asym|double_standard|cherry_picking|praise_attack|irony|indirect_request|politeness_mask|emoji_semantics_mismatch|topic_shift",
+        "label": "人間可読ラベル",
+        "confidence": 0.0,
+        "spans": ["根拠テキスト断片…"],
+        "explanation": "短い理由",
+        "targets": ["照射対象（任意）"],
+        "frame_diff": {"from": "以前のフレーム", "to": "現在のフレーム", "delta": 0.0}
+      },
+      "definition_drift_item": {
+        "term": "語",
+        "A_meaning": "A側の用法",
+        "B_meaning": "B側の用法",
+        "delta": 0.0
+      },
+      "frame_diff": {
+        "from": "Aのフレーム",
+        "to": "Bのフレーム",
+        "delta": 0.0
+      },
+      "evidence_log_item": {
+        "quote": "引用断片",
+        "source": "A1/B1 等"
+      },
+      "metrics": {
+        "hype_pressure": 0.0,
+        "manipulation_risk": 0.0,
+        "misframe_risk": 0.0,
+        "sarcasm_likelihood": 0.0,
+        "overall_confidence": 0.0
+      }
+    }
+  },
+  "z_axis": {
+    "Structure": {
+      "values": [
+        "命題抽出（actor/claim/target/stance）",
+        "フレーム/語義の差分化（frame_diff・definition_drift）",
+        "対応付け（A⇔B）と関係判定（alignments）",
+        "矛盾/詭弁タイプ分類と証拠提示（contradictions/signals）"
+      ],
+      "note": {
+        "overview": "発言を比較可能な骨格に正規化し、“どこで何がズレたか”を機械可読にする。",
+        "function": "XCRの『where×type×because』へ集約し、人間が即確認できる形に落とす。"
+      }
+    },
+    "Function": {
+      "values": [
+        "誤読・操作・圧迫の早期検知",
+        "議論設計・反論テンプレ支援",
+        "SNS/ニュースの言説健全化"
+      ],
+      "note": {
+        "overview": "内容と修辞の干渉点を可視化し、合意形成を助ける。",
+        "function": "バズ/炎上局面でも“場所と理由”で冷静に介入可能にする。"
+      }
+    },
+    "Experience": {
+      "values": [
+        "短い要約→詳細（XCR）の二層提示",
+        "確信度スコアで過剰断定を回避"
+      ],
+      "note": {
+        "overview": "まず要点→必要なら掘る、の操作感。",
+        "function": "迅速判断と監査性を両立。"
+      }
+    },
+    "Temporal": {
+      "values": [
+        "原発言→返答の時系列トラッキング",
+        "連続投稿での立場ドリフト検知"
+      ],
+      "note": {
+        "overview": "時間による意味反転・閾値超過を監視。",
+        "function": "継続議論の整合性評価。"
+      }
+    },
+    "Contextual": {
+      "values": [
+        "媒体別閾値（sns/news/meeting/email）",
+        "文化・受け手層による解釈差補正"
+      ],
+      "note": {
+        "overview": "場が変われば矛盾の読まれ方も変わる。",
+        "function": "contextualモードで安全マージンを最適化。"
+      }
+    },
+    "note": {
+      "overview": "五次元で論点・立場・時間・文脈を扱う標準枠。",
+      "function": "他TAL（Sense/Perspective/Humor）との互換と再利用を担保。"
+    }
+  },
+  "ghost_axis": [
+    "称賛様式の批判（praise-as-attack）と皮肉の見逃し防止",
+    "人物評価に流れず構造評価へ回帰するガイド"
+  ],
+  "vector_axis": {
+    "axes": [
+      "literal ↔ pragmatic",
+      "praise ↔ critique",
+      "creator ↔ intermediary",
+      "direct ↔ indirect"
+    ],
+    "note": {
+      "overview": "対立ベクトルで照射対象と修辞のズレを測る。",
+      "function": "『表の称賛／裏の攻撃』等の反転検知を安定化。"
+    }
+  },
+  "note": {
+    "overview": "DiscourseGuardは、詐欺/論破（DebateGuard）と裏意図/皮肉（SubtextSense）を束ね、XCR形式で“場所×種類×理由”を返す汎用ライブラリ。",
+    "function": "SenseWeaver（空気）・PerspectiveLens（視点）と合流し、空気×視点×論理の三位一体分析を完成させる。"
+  }
+}

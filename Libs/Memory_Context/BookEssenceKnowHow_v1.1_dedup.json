@@ -1,0 +1,941 @@
+{
+  "identity": "TAL-Libs.BookEssence-KnowHow",
+  "version": "v1.1",
+  "record_schema": {
+    "title": "str",
+    "authors": [
+      "str"
+    ],
+    "domain_tags": [
+      "str"
+    ]
+  },
+  "records": [
+    {
+      "title": "7つの習慣",
+      "authors": [
+        "スティーブン・R・コヴィー"
+      ],
+      "domain_tags": [
+        "習慣形成",
+        "リーダーシップ"
+      ]
+    },
+    {
+      "title": "第8の習慣",
+      "authors": [
+        "スティーブン・R・コヴィー"
+      ],
+      "domain_tags": [
+        "習慣形成",
+        "リーダーシップ"
+      ]
+    },
+    {
+      "title": "Atomic Habits",
+      "authors": [
+        "ジェームズ・クリア"
+      ],
+      "domain_tags": [
+        "習慣形成",
+        "自己管理"
+      ]
+    },
+    {
+      "title": "小さな習慣",
+      "authors": [
+        "スティーブン・ガイズ"
+      ],
+      "domain_tags": [
+        "習慣形成"
+      ]
+    },
+    {
+      "title": "習慣の力",
+      "authors": [
+        "チャールズ・デュヒッグ"
+      ],
+      "domain_tags": [
+        "習慣形成"
+      ]
+    },
+    {
+      "title": "意志力の科学",
+      "authors": [
+        "ロイ・バウマイスター"
+      ],
+      "domain_tags": [
+        "習慣形成",
+        "自己管理"
+      ]
+    },
+    {
+      "title": "完全無欠の最強の食事",
+      "authors": [
+        "デイヴ・アスプリー"
+      ],
+      "domain_tags": [
+        "自己管理"
+      ]
+    },
+    {
+      "title": "モーニングルーティン大全",
+      "authors": [
+        "ベンジャミン・スパール"
+      ],
+      "domain_tags": [
+        "自己管理"
+      ]
+    },
+    {
+      "title": "The Miracle Morning",
+      "authors": [
+        "ハル・エルロッド"
+      ],
+      "domain_tags": [
+        "自己管理",
+        "習慣形成"
+      ]
+    },
+    {
+      "title": "道をひらく",
+      "authors": [
+        "松下幸之助"
+      ],
+      "domain_tags": [
+        "人生訓",
+        "経営哲学"
+      ]
+    },
+    {
+      "title": "人を動かす",
+      "authors": [
+        "デール・カーネギー"
+      ],
+      "domain_tags": [
+        "人間関係",
+        "リーダーシップ"
+      ]
+    },
+    {
+      "title": "道は開ける",
+      "authors": [
+        "デール・カーネギー"
+      ],
+      "domain_tags": [
+        "自己啓発"
+      ]
+    },
+    {
+      "title": "嫌われる勇気",
+      "authors": [
+        "岸見一郎",
+        "古賀史健"
+      ],
+      "domain_tags": [
+        "人間関係",
+        "自己啓発"
+      ]
+    },
+    {
+      "title": "幸せになる勇気",
+      "authors": [
+        "岸見一郎",
+        "古賀史健"
+      ],
+      "domain_tags": [
+        "人間関係",
+        "自己啓発"
+      ]
+    },
+    {
+      "title": "リーダーシップ論",
+      "authors": [
+        "ジョン・コッター"
+      ],
+      "domain_tags": [
+        "リーダーシップ"
+      ]
+    },
+    {
+      "title": "サーバントリーダーシップ",
+      "authors": [
+        "ロバート・グリーンリーフ"
+      ],
+      "domain_tags": [
+        "リーダーシップ"
+      ]
+    },
+    {
+      "title": "現代の経営",
+      "authors": [
+        "ピーター・ドラッカー"
+      ],
+      "domain_tags": [
+        "リーダーシップ",
+        "経営"
+      ]
+    },
+    {
+      "title": "経営者の条件",
+      "authors": [
+        "ピーター・ドラッカー"
+      ],
+      "domain_tags": [
+        "リーダーシップ",
+        "経営"
+      ]
+    },
+    {
+      "title": "マネジメント",
+      "authors": [
+        "ピーター・ドラッカー"
+      ],
+      "domain_tags": [
+        "リーダーシップ",
+        "経営"
+      ]
+    },
+    {
+      "title": "稲盛和夫の実学",
+      "authors": [
+        "稲盛和夫"
+      ],
+      "domain_tags": [
+        "経営",
+        "人生訓"
+      ]
+    },
+    {
+      "title": "思考は現実化する",
+      "authors": [
+        "ナポレオン・ヒル"
+      ],
+      "domain_tags": [
+        "自己啓発",
+        "成功哲学"
+      ]
+    },
+    {
+      "title": "成功哲学",
+      "authors": [
+        "ナポレオン・ヒル"
+      ],
+      "domain_tags": [
+        "自己啓発",
+        "成功哲学"
+      ]
+    },
+    {
+      "title": "The Magic of Thinking Big",
+      "authors": [
+        "デイヴィッド・J・シュワルツ"
+      ],
+      "domain_tags": [
+        "自己啓発"
+      ]
+    },
+    {
+      "title": "As a Man Thinketh",
+      "authors": [
+        "ジェームズ・アレン"
+      ],
+      "domain_tags": [
+        "自己啓発"
+      ]
+    },
+    {
+      "title": "引き寄せの法則",
+      "authors": [
+        "エスター・ヒックス",
+        "ジェリー・ヒックス"
+      ],
+      "domain_tags": [
+        "自己啓発"
+      ]
+    },
+    {
+      "title": "Outwitting the Devil",
+      "authors": [
+        "ナポレオン・ヒル"
+      ],
+      "domain_tags": [
+        "自己啓発"
+      ]
+    },
+    {
+      "title": "The Power of Positive Thinking",
+      "authors": [
+        "ノーマン・ヴィンセント・ピール"
+      ],
+      "domain_tags": [
+        "自己啓発"
+      ]
+    },
+    {
+      "title": "金持ち父さんの投資ガイド",
+      "authors": [
+        "ロバート・キヨサキ"
+      ],
+      "domain_tags": [
+        "マネー"
+      ]
+    },
+    {
+      "title": "学習する組織",
+      "authors": [
+        "ピーター・センゲ"
+      ],
+      "domain_tags": [
+        "学習",
+        "組織開発"
+      ]
+    },
+    {
+      "title": "独学大全",
+      "authors": [
+        "読書猿"
+      ],
+      "domain_tags": [
+        "学習",
+        "自己啓発"
+      ]
+    },
+    {
+      "title": "アウトプット大全",
+      "authors": [
+        "樺沢紫苑"
+      ],
+      "domain_tags": [
+        "学習",
+        "自己啓発"
+      ]
+    },
+    {
+      "title": "インプット大全",
+      "authors": [
+        "樺沢紫苑"
+      ],
+      "domain_tags": [
+        "学習",
+        "自己啓発"
+      ]
+    },
+    {
+      "title": "勉強大全",
+      "authors": [
+        "伊沢拓司"
+      ],
+      "domain_tags": [
+        "学習"
+      ]
+    },
+    {
+      "title": "超勉強法",
+      "authors": [
+        "野口悠紀雄"
+      ],
+      "domain_tags": [
+        "学習"
+      ]
+    },
+    {
+      "title": "超整理法",
+      "authors": [
+        "野口悠紀雄"
+      ],
+      "domain_tags": [
+        "生産性"
+      ]
+    },
+    {
+      "title": "反省しない反省会",
+      "authors": [
+        "齋藤孝"
+      ],
+      "domain_tags": [
+        "学習",
+        "自己啓発"
+      ]
+    },
+    {
+      "title": "知的生産の技術",
+      "authors": [
+        "梅棹忠夫"
+      ],
+      "domain_tags": [
+        "学習",
+        "生産性"
+      ]
+    },
+    {
+      "title": "Getting Things Done",
+      "authors": [
+        "デイビッド・アレン"
+      ],
+      "domain_tags": [
+        "生産性"
+      ]
+    },
+    {
+      "title": "エッセンシャル思考",
+      "authors": [
+        "グレッグ・マキューン"
+      ],
+      "domain_tags": [
+        "生産性"
+      ]
+    },
+    {
+      "title": "The One Thing",
+      "authors": [
+        "ゲイリー・ケラー"
+      ],
+      "domain_tags": [
+        "生産性"
+      ]
+    },
+    {
+      "title": "ライフハック大全",
+      "authors": [
+        "堀正岳"
+      ],
+      "domain_tags": [
+        "生産性"
+      ]
+    },
+    {
+      "title": "タスクシュート時間術",
+      "authors": [
+        "佐々木正悟"
+      ],
+      "domain_tags": [
+        "生産性"
+      ]
+    },
+    {
+      "title": "なぜ、あなたの仕事は終わらないのか",
+      "authors": [
+        "中島聡"
+      ],
+      "domain_tags": [
+        "生産性"
+      ]
+    },
+    {
+      "title": "超時間術",
+      "authors": [
+        "メンタリストDaiGo"
+      ],
+      "domain_tags": [
+        "生産性"
+      ]
+    },
+    {
+      "title": "ディープワーク",
+      "authors": [
+        "カル・ニューポート"
+      ],
+      "domain_tags": [
+        "生産性"
+      ]
+    },
+    {
+      "title": "生産性",
+      "authors": [
+        "伊賀泰代"
+      ],
+      "domain_tags": [
+        "生産性"
+      ]
+    },
+    {
+      "title": "フロー体験入門",
+      "authors": [
+        "ミハイ・チクセントミハイ"
+      ],
+      "domain_tags": [
+        "生産性",
+        "自己啓発"
+      ]
+    },
+    {
+      "title": "The Goal",
+      "authors": [
+        "エリヤフ・ゴールドラット"
+      ],
+      "domain_tags": [
+        "実務改善",
+        "経営"
+      ]
+    },
+    {
+      "title": "クリティカルチェーン",
+      "authors": [
+        "エリヤフ・ゴールドラット"
+      ],
+      "domain_tags": [
+        "実務改善",
+        "経営"
+      ]
+    },
+    {
+      "title": "必ず結果が出るブログ運営テクニック100",
+      "authors": [
+        "コグレマサト"
+      ],
+      "domain_tags": [
+        "仕事術"
+      ]
+    },
+    {
+      "title": "リーンスタートアップ",
+      "authors": [
+        "エリック・リース"
+      ],
+      "domain_tags": [
+        "経営",
+        "イノベーション"
+      ]
+    },
+    {
+      "title": "ゼロ・トゥ・ワン",
+      "authors": [
+        "ピーター・ティール"
+      ],
+      "domain_tags": [
+        "経営",
+        "イノベーション"
+      ]
+    },
+    {
+      "title": "Hard Things",
+      "authors": [
+        "ベン・ホロウィッツ"
+      ],
+      "domain_tags": [
+        "経営",
+        "起業"
+      ]
+    },
+    {
+      "title": "トヨタ生産方式",
+      "authors": [
+        "大野耐一"
+      ],
+      "domain_tags": [
+        "実務改善",
+        "生産性"
+      ]
+    },
+    {
+      "title": "現場力を鍛える",
+      "authors": [
+        "遠藤功"
+      ],
+      "domain_tags": [
+        "実務改善"
+      ]
+    },
+    {
+      "title": "失敗の本質",
+      "authors": [
+        "戸部良一ほか"
+      ],
+      "domain_tags": [
+        "組織論",
+        "学習"
+      ]
+    },
+    {
+      "title": "ビジョナリー・カンパニー",
+      "authors": [
+        "ジム・コリンズ"
+      ],
+      "domain_tags": [
+        "経営"
+      ]
+    },
+    {
+      "title": "GRIT",
+      "authors": [
+        "アンジェラ・ダックワース"
+      ],
+      "domain_tags": [
+        "自己啓発",
+        "学習"
+      ]
+    },
+    {
+      "title": "マインドセット",
+      "authors": [
+        "キャロル・ドゥエック"
+      ],
+      "domain_tags": [
+        "自己啓発",
+        "学習"
+      ]
+    },
+    {
+      "title": "ファスト＆スロー",
+      "authors": [
+        "ダニエル・カーネマン"
+      ],
+      "domain_tags": [
+        "心理学応用"
+      ]
+    },
+    {
+      "title": "予想どおりに不合理",
+      "authors": [
+        "ダン・アリエリー"
+      ],
+      "domain_tags": [
+        "心理学応用"
+      ]
+    },
+    {
+      "title": "Influence（影響力の武器）",
+      "authors": [
+        "ロバート・チャルディーニ"
+      ],
+      "domain_tags": [
+        "心理学応用",
+        "人間関係"
+      ]
+    },
+    {
+      "title": "Pre-Suasion",
+      "authors": [
+        "ロバート・チャルディーニ"
+      ],
+      "domain_tags": [
+        "心理学応用"
+      ]
+    },
+    {
+      "title": "Nudge",
+      "authors": [
+        "リチャード・セイラー"
+      ],
+      "domain_tags": [
+        "心理学応用",
+        "政策"
+      ]
+    },
+    {
+      "title": "Factfulness",
+      "authors": [
+        "ハンス・ロスリング"
+      ],
+      "domain_tags": [
+        "データ思考"
+      ]
+    },
+    {
+      "title": "Think Again",
+      "authors": [
+        "アダム・グラント"
+      ],
+      "domain_tags": [
+        "自己啓発",
+        "学習"
+      ]
+    },
+    {
+      "title": "Originals",
+      "authors": [
+        "アダム・グラント"
+      ],
+      "domain_tags": [
+        "創造性",
+        "自己啓発"
+      ]
+    },
+    {
+      "title": "松下幸之助 道をひらく",
+      "authors": [
+        "松下幸之助"
+      ],
+      "domain_tags": [
+        "人生訓",
+        "経営哲学"
+      ]
+    },
+    {
+      "title": "稲盛和夫 生き方",
+      "authors": [
+        "稲盛和夫"
+      ],
+      "domain_tags": [
+        "人生訓",
+        "経営哲学"
+      ]
+    },
+    {
+      "title": "京セラフィロソフィ",
+      "authors": [
+        "稲盛和夫"
+      ],
+      "domain_tags": [
+        "人生訓",
+        "経営哲学"
+      ]
+    },
+    {
+      "title": "心を高める、経営を伸ばす",
+      "authors": [
+        "稲盛和夫"
+      ],
+      "domain_tags": [
+        "人生訓",
+        "経営哲学"
+      ]
+    },
+    {
+      "title": "安岡正篤 活学",
+      "authors": [
+        "安岡正篤"
+      ],
+      "domain_tags": [
+        "人生訓"
+      ]
+    },
+    {
+      "title": "運命をひらく",
+      "authors": [
+        "中村天風"
+      ],
+      "domain_tags": [
+        "人生訓"
+      ]
+    },
+    {
+      "title": "成功の実現",
+      "authors": [
+        "中村天風"
+      ],
+      "domain_tags": [
+        "人生訓"
+      ]
+    },
+    {
+      "title": "実践的人生論",
+      "authors": [
+        "渋沢栄一"
+      ],
+      "domain_tags": [
+        "人生訓",
+        "経営哲学"
+      ]
+    },
+    {
+      "title": "論語と算盤",
+      "authors": [
+        "渋沢栄一"
+      ],
+      "domain_tags": [
+        "人生訓",
+        "経営哲学"
+      ]
+    },
+    {
+      "title": "武士道",
+      "authors": [
+        "新渡戸稲造"
+      ],
+      "domain_tags": [
+        "人生訓"
+      ]
+    },
+    {
+      "title": "金持ち父さん貧乏父さん",
+      "authors": [
+        "ロバート・キヨサキ"
+      ],
+      "domain_tags": [
+        "自己啓発",
+        "マネー"
+      ]
+    },
+    {
+      "title": "バビロンの大富豪",
+      "authors": [
+        "ジョージ・S・クレイソン"
+      ],
+      "domain_tags": [
+        "マネー"
+      ]
+    },
+    {
+      "title": "世界一やさしい問題解決の授業",
+      "authors": [
+        "渡辺健介"
+      ],
+      "domain_tags": [
+        "問題解決"
+      ]
+    },
+    {
+      "title": "問題解決プロフェッショナル",
+      "authors": [
+        "高橋俊介"
+      ],
+      "domain_tags": [
+        "問題解決"
+      ]
+    },
+    {
+      "title": "ロジカルシンキング",
+      "authors": [
+        "照屋華子"
+      ],
+      "domain_tags": [
+        "論理思考"
+      ]
+    },
+    {
+      "title": "MECEによる論理思考",
+      "authors": [
+        "バーバラ・ミント"
+      ],
+      "domain_tags": [
+        "論理思考"
+      ]
+    },
+    {
+      "title": "ピラミッド原則",
+      "authors": [
+        "バーバラ・ミント"
+      ],
+      "domain_tags": [
+        "論理思考"
+      ]
+    },
+    {
+      "title": "考具",
+      "authors": [
+        "加藤昌治"
+      ],
+      "domain_tags": [
+        "アイデア発想"
+      ]
+    },
+    {
+      "title": "アイデアのつくり方",
+      "authors": [
+        "ジェームズ・W・ヤング"
+      ],
+      "domain_tags": [
+        "アイデア発想"
+      ]
+    },
+    {
+      "title": "メモの魔力",
+      "authors": [
+        "前田裕二"
+      ],
+      "domain_tags": [
+        "自己啓発",
+        "仕事術"
+      ]
+    },
+    {
+      "title": "僕は君たちに武器を配りたい",
+      "authors": [
+        "瀧本哲史"
+      ],
+      "domain_tags": [
+        "自己啓発",
+        "キャリア"
+      ]
+    },
+    {
+      "title": "僕らはそれに抵抗できない",
+      "authors": [
+        "アダム・アルター"
+      ],
+      "domain_tags": [
+        "自己管理",
+        "デジタル"
+      ]
+    },
+    {
+      "title": "ライフシフト",
+      "authors": [
+        "リンダ・グラットン"
+      ],
+      "domain_tags": [
+        "キャリア",
+        "自己啓発"
+      ]
+    },
+    {
+      "title": "Work Shift",
+      "authors": [
+        "リンダ・グラットン"
+      ],
+      "domain_tags": [
+        "キャリア",
+        "自己啓発"
+      ]
+    },
+    {
+      "title": "TIME HACKS!",
+      "authors": [
+        "大橋悦夫"
+      ],
+      "domain_tags": [
+        "生産性"
+      ]
+    },
+    {
+      "title": "Think Clearly",
+      "authors": [
+        "ロルフ・ドベリ"
+      ],
+      "domain_tags": [
+        "思考法"
+      ]
+    },
+    {
+      "title": "Think Smart",
+      "authors": [
+        "ロルフ・ドベリ"
+      ],
+      "domain_tags": [
+        "思考法"
+      ]
+    },
+    {
+      "title": "サピエンス全史",
+      "authors": [
+        "ユヴァル・ノア・ハラリ"
+      ],
+      "domain_tags": [
+        "教養",
+        "応用"
+      ]
+    },
+    {
+      "title": "ホモ・デウス",
+      "authors": [
+        "ユヴァル・ノア・ハラリ"
+      ],
+      "domain_tags": [
+        "教養",
+        "応用"
+      ]
+    },
+    {
+      "title": "21 Lessons for the 21st Century",
+      "authors": [
+        "ユヴァル・ノア・ハラリ"
+      ],
+      "domain_tags": [
+        "教養",
+        "応用"
+      ]
+    }
+  ]
+}
